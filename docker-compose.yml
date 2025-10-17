@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:14.1-alpine # Using a specific PostgreSQL image
+    restart: always # Ensures the container restarts if it fails
+    environment:
+      POSTGRES_DB: finance # Sets the database name
+      POSTGRES_USER: admin # Sets the PostgreSQL user
+      POSTGRES_PASSWORD: admin # Sets the user's password
+    ports:
+      - "5432:5432" # Maps the container's port 5432 to the host's port 5432
+    volumes:
+      - db_data:/var/lib/postgresql/data # Persists data using a named volume
+
+volumes:
+  db_data: # Defines the named volume
