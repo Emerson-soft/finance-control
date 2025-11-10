@@ -17,12 +17,12 @@ describe('UserController', () => {
         UserService,
         {
           provide: UserRepository,
-          useClass: UserInMemoryRepository
-        }
-      ]
+          useClass: UserInMemoryRepository,
+        },
+      ],
     }).compile();
 
-    controller = module.get(UserController);    
+    controller = module.get(UserController);
   });
 
   it('should be defined', () => {
@@ -31,18 +31,30 @@ describe('UserController', () => {
 
   it('should be created a user', async () => {
     const userPayload: CreateUserDto = {
-      email: 'emerson_10_s@hotmail.com',
+      email: 'emerson_10_s',
       company: 'zang',
       customer_type: UserCustomerType.OWNER,
-      password: '1234'
-    }
-    const user = await controller.createUser(userPayload)
-    expect(user).toBeInstanceOf(User)
-    expect(user.id).toBeGreaterThan(0)
-    expect(user.email).toEqual(userPayload.email)
-    expect(user.company).toEqual(userPayload.company)
-    expect(user.customer_type).toEqual(userPayload.customer_type)
-    expect(user.password).not.toBeUndefined()
-    expect(user.password).not.toEqual(userPayload.password)
-  })
+      password: '1234',
+    };
+    const user = await controller.createUser(userPayload);
+    expect(user).toBeInstanceOf(User);
+    expect(user.id).toBeGreaterThan(0);
+    expect(user.email).toEqual(userPayload.email);
+    expect(user.company).toEqual(userPayload.company);
+    expect(user.customer_type).toEqual(userPayload.customer_type);
+    expect(user.password).not.toBeUndefined();
+    expect(user.password).not.toEqual(userPayload.password);
+  });
+
+  // it('should throw BadRequest create a user already exesist!', async () => {
+  //   const userPayload: CreateUserDto = {
+  //     email: 'emerson_10_s',
+  //     company: 'zang',
+  //     customer_type: UserCustomerType.OWNER,
+  //     password: '1234',
+  //   };
+
+  //   await controller.createUser(userPayload);
+  //   const response = await controller.createUser(userPayload);
+  // });
 });

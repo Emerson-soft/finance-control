@@ -12,10 +12,9 @@ describe('UserService', () => {
         UserService,
         {
           provide: UserRepository,
-          useClass: UserInMemoryRepository
-        }
+          useClass: UserInMemoryRepository,
+        },
       ],
-
     }).compile();
 
     service = module.get<UserService>(UserService);
@@ -23,5 +22,5 @@ describe('UserService', () => {
 
   it('should be defined', () => {
     expect(service).toBeDefined();
-  });  
+  });
 });

@@ -7,16 +7,14 @@ import { User } from './entity/user.entity';
 import { UserRepository } from './repository/user.repository';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([User])
-  ],
+  imports: [TypeOrmModule.forFeature([User])],
   controllers: [UserController],
   providers: [
-    UserService,    
+    UserService,
     {
       provide: UserRepository,
-      useClass: UserTypeormRepository
-    }
-  ]
+      useClass: UserTypeormRepository,
+    },
+  ],
 })
 export class UserModule {}

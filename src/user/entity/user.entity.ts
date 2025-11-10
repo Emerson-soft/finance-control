@@ -1,32 +1,35 @@
-import { UserCustomerType } from "../../enum/user-customer-type";
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Client } from '../../client/entity/client.entity';
+import { UserCustomerType } from '../../enum/user-customer-type';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class User {
-  
   @PrimaryGeneratedColumn({
-    type: 'int'
+    type: 'int',
   })
-  id: number
+  id: number;
 
   @Column()
-  email: string
+  email: string;
 
   @Column()
-  company: string
+  company: string;
 
   @Column({
     type: 'enum',
     enum: UserCustomerType,
-    default: UserCustomerType.OWNER
+    default: UserCustomerType.OWNER,
   })
-  customer_type: UserCustomerType
+  customer_type: UserCustomerType;
 
   @Column()
-  password: string
+  password: string;
 
   @Column({
-    type: 'timestamptz'
+    type: 'timestamptz',
   })
-  created_at: Date
+  created_at: Date;
+
+  @OneToMany(() => Client, (client) => client.id_user)
+  clients: Client[];
 }
